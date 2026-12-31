@@ -3,745 +3,481 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bollywood Dialogue Party — Drinking Game</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Righteous for Marquee Header, Outfit for crisp UI & Dialogues -->
+    <title>BOLLYGAMES — Bollywood Party & Drinking Games</title>
+    <!-- Optional Google Font with clean system fallbacks -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Custom Bollywood Neon Party Styling */
+        /* ==========================================
+           1. DESIGN TOKENS & BASE STYLES
+           ========================================== */
         :root {
-            --bg-dark: #0d0618;
-            --card-bg: #1a0f2e;
+            --bg-base: #0b0b12;
+            --tile-bg: #141422;
+            --tile-bg-hover: #1b1b2e;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --text-main: #ffffff;
+            --text-muted: #a1a1bc;
             --gold: #fbbf24;
-            --magenta: #ec4899;
+            --pink: #ec4899;
+            --purple: #a855f7;
             --cyan: #22d3ee;
+            --emerald: #34d399;
         }
 
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: radial-gradient(circle at top center, #2a1047 0%, #120721 55%, #090312 100%);
-            min-height: 100vh;
-            color: #ffffff;
-            overflow-x: hidden;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
-        .font-marquee {
-            font-family: 'Righteous', cursive;
-            letter-spacing: 0.04em;
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(236, 72, 153, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.08) 0%, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 32px;
+            overflow-x: hidden;
         }
 
-        /* Neon Glows */
-        .neon-text-gold {
-            text-shadow: 0 0 12px rgba(251, 191, 36, 0.6), 0 0 28px rgba(236, 72, 153, 0.4);
+        /* ==========================================
+           2. HEADER
+           ========================================== */
+        .site-header {
+            width: 100%;
+            max-width: 1120px;
+            text-align: center;
+            margin-bottom: 28px;
         }
 
-        .card-glow {
-            box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.7),
-                        0 0 0 1px rgba(251, 191, 36, 0.25),
-                        0 0 25px -5px rgba(236, 72, 153, 0.25);
+        .logo {
+            font-size: clamp(2rem, 6vw, 3.25rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            line-height: 1.05;
+            background: linear-gradient(135deg, #fbbf24 0%, #ec4899 52%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.25));
         }
 
-        /* Tactile Game Buttons */
-        .btn-primary {
-            background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-        }
-        .btn-primary:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-        }
-        .btn-primary:active {
-            transform: translateY(2px) scale(0.98);
-            box-shadow: 0 2px 10px rgba(236, 72, 153, 0.3);
+        .subtitle {
+            margin-top: 8px;
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
-        .btn-secondary {
+        /* ==========================================
+           3. RESPONSIVE TILE GRID
+           2 cols mobile | 3 cols tablet | 4 cols desktop
+           ========================================== */
+        .hub-main {
+            width: 100%;
+            max-width: 1120px;
+            flex: 1;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 36px 24px 40px;
+            }
+            .games-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .games-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 20px;
+            }
+        }
+
+        /* ==========================================
+           4. GAME TILES
+           ========================================== */
+        .tile {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            text-decoration: none;
+            color: inherit;
+            background: var(--tile-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 18px 16px;
+            min-height: 195px;
+            cursor: pointer;
+            overflow: hidden;
+            font-family: inherit;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .tile {
+                padding: 22px 20px;
+                min-height: 225px;
+                border-radius: 24px;
+            }
+        }
+
+        /* Subtle accent sheen in top-right of each tile */
+        .tile::before {
+            content: "";
+            position: absolute;
+            top: -36px;
+            right: -36px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--tile-accent, rgba(168, 85, 247, 0.22));
+            filter: blur(32px);
+            opacity: 0.45;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .tile:hover::before {
+            opacity: 0.8;
+            transform: scale(1.15);
+        }
+
+        .tile:hover {
+            transform: translateY(-4px);
+            background: var(--tile-bg-hover);
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.75);
+        }
+
+        .tile:active {
+            transform: translateY(-1px) scale(0.985);
+        }
+
+        /* LIVE Tile Highlight */
+        .tile--live {
+            background: linear-gradient(155deg, rgba(251, 191, 36, 0.12) 0%, rgba(236, 72, 153, 0.12) 55%, #161429 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 26px -6px rgba(251, 191, 36, 0.35),
+                        0 10px 28px -10px rgba(0, 0, 0, 0.75);
+        }
+
+        .tile--live:hover {
+            transform: translateY(-6px);
+            border-color: #fbbf24;
+            box-shadow: 0 0 34px -4px rgba(251, 191, 36, 0.5),
+                        0 16px 36px -10px rgba(236, 72, 153, 0.35);
+        }
+
+        /* Coming Soon Tile (slightly muted until hovered) */
+        .tile--soon {
+            opacity: 0.88;
+        }
+
+        .tile--soon:hover {
+            opacity: 1;
+        }
+
+        /* Tile Top Row: Icon + Status Pill */
+        .tile-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tile-icon {
+            font-size: clamp(1.9rem, 5vw, 2.5rem);
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+        }
+
+        .tile--live .tile-icon {
+            background: rgba(251, 191, 36, 0.14);
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+
+        /* Status Pill */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .status-pill--live {
+            background: linear-gradient(135deg, #34d399 0%, #fbbf24 100%);
+            color: #0b0b12;
+            box-shadow: 0 0 14px rgba(52, 211, 153, 0.5);
+        }
+
+        .status-pill--soon {
             background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(34, 211, 238, 0.5);
-        }
-        .btn-secondary:active {
-            transform: scale(0.97);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Animations */
-        @keyframes cardPop {
-            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-card-pop {
-            animation: cardPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        /* Tile Content */
+        .tile-body {
+            position: relative;
+            z-index: 1;
         }
 
-        @keyframes slideDown {
-            0% { opacity: 0; transform: translateY(-8px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-reveal {
-            animation: slideDown 0.28s ease-out forwards;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 12px rgba(34, 211, 238, 0.35); }
-            50% { box-shadow: 0 0 22px rgba(236, 72, 153, 0.6); }
-        }
-        .twist-pill {
-            animation: pulseGlow 2.4s infinite ease-in-out;
+        .tile-title {
+            font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            color: #ffffff;
         }
 
-        /* Toast notification */
-        #toast {
-            transition: opacity 0.3s ease, transform 0.3s ease;
+        .tile--live .tile-title {
+            color: #fde68a;
+        }
+
+        .tile-desc {
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+            line-height: 1.4;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ==========================================
+           5. FOOTER
+           ========================================== */
+        .site-footer {
+            width: 100%;
+            max-width: 1120px;
+            text-align: center;
+            margin-top: 36px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.85rem;
+            color: rgba(161, 161, 188, 0.7);
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           6. TOAST NOTIFICATION
+           ========================================== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(24, 24, 38, 0.96);
+            color: #ffffff;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(236, 72, 153, 0.2);
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            max-width: calc(100vw - 32px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between p-4 sm:p-6">
+<body>
 
-    <!-- Top Header & Navigation -->
-    <header class="w-full max-w-xl flex items-center justify-between gap-2 mb-4">
-        <div class="flex flex-col">
-            <div class="flex items-center gap-2">
-                <span class="text-xl sm:text-2xl" aria-hidden="true">🎬</span>
-                <h1 class="font-marquee text-xl sm:text-2xl md:text-3xl text-amber-400 neon-text-gold tracking-wide leading-tight">
-                    BOLLYWOOD PARTY
-                </h1>
-            </div>
-            <div class="flex items-center gap-2 mt-1">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                    ★ Easy Mode
-                </span>
-                <span class="text-xs text-purple-200/70 font-medium">Identify the Dialogue</span>
-            </div>
-        </div>
-
-        <button id="rulesBtn" type="button" class="btn-secondary px-3.5 py-2 rounded-xl text-sm font-semibold text-amber-300 flex items-center gap-1.5 shrink-0" aria-label="Open Drinking Rules">
-            <span>🍻</span>
-            <span>Rules</span>
-        </button>
+    <!-- Compact Header -->
+    <header class="site-header">
+        <h1 class="logo">BOLLYGAMES</h1>
+        <p class="subtitle">Bollywood party &amp; drinking games — tap a tile to play</p>
     </header>
 
-    <!-- Main Game Container -->
-    <main class="w-full max-w-xl flex-1 flex flex-col justify-center my-auto">
-
-        <!-- Progress Bar & Counter -->
-        <div id="progressSection" class="w-full mb-4">
-            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-purple-200/80 mb-1.5 px-1">
-                <span id="cardCounter">Dialogue 1 / 28</span>
-                <span class="text-amber-300/90">🥃 Sip Responsibly</span>
-            </div>
-            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 3.5%;"></div>
-            </div>
-        </div>
-
-        <!-- Active Flashcard View -->
-        <section id="gameCard" class="w-full bg-[#1a0f2e]/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 card-glow border border-amber-400/20 relative overflow-hidden">
-            <!-- Subtle decorative cinema corner glow -->
-            <div class="pointer-events-none absolute -top-16 -right-16 w-40 h-40 bg-pink-500/15 rounded-full blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-16 -left-16 w-40 h-40 bg-amber-400/15 rounded-full blur-3xl"></div>
-
-            <!-- Party Twist Pill (shown dynamically on select cards) -->
-            <div id="twistContainer" class="hidden mb-5 flex justify-center">
-                <div class="twist-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-500/25 to-cyan-500/25 border border-cyan-300/40 text-cyan-200 text-xs sm:text-sm font-bold text-center">
-                    <span>⚡</span>
-                    <span id="twistText">Party Twist!</span>
-                </div>
-            </div>
-
-            <!-- Dialogue Display -->
-            <div class="relative py-4 sm:py-6 text-center">
-                <span class="block text-4xl sm:text-5xl text-amber-400/30 font-serif leading-none select-none mb-1">“</span>
-                <p id="dialogueText" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-snug tracking-tight px-1">
-                    Loading dialogue...
-                </p>
-                <span class="block text-4xl sm:text-5xl text-amber-400/30 font-serif leading-none select-none mt-2">”</span>
-            </div>
-
-            <!-- Optional Hint Box -->
-            <div id="hintBox" class="hidden mt-3 mb-2 p-3 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-center animate-reveal">
-                <p class="text-xs uppercase tracking-wider font-bold text-cyan-300 mb-0.5">💡 Hint</p>
-                <p id="hintText" class="text-sm sm:text-base font-semibold text-white"></p>
-            </div>
-
-            <!-- Revealed Answer Box (Movie, Character, and Actor separated) -->
-            <div id="answerBox" class="hidden mt-4 pt-5 border-t border-white/15 animate-reveal">
-                <!-- Movie Full-Width Card -->
-                <div class="bg-white/5 rounded-2xl p-3.5 border border-amber-400/30 text-center mb-3">
-                    <span class="block text-[11px] uppercase tracking-widest text-amber-300/80 font-bold mb-1">🎬 Movie</span>
-                    <span id="movieName" class="text-lg sm:text-xl font-extrabold text-amber-300"></span>
-                </div>
-
-                <!-- Character & Actor Side-by-Side Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                    <div class="bg-white/5 rounded-2xl p-3.5 border border-pink-400/25 text-center">
-                        <span class="block text-[11px] uppercase tracking-widest text-pink-300/80 font-bold mb-1">🎭 Character</span>
-                        <span id="characterName" class="text-base sm:text-lg font-extrabold text-pink-300"></span>
-                    </div>
-                    <div class="bg-white/5 rounded-2xl p-3.5 border border-cyan-400/25 text-center">
-                        <span class="block text-[11px] uppercase tracking-widest text-cyan-300/80 font-bold mb-1">🌟 Actor</span>
-                        <span id="actorName" class="text-base sm:text-lg font-extrabold text-cyan-300"></span>
-                    </div>
-                </div>
-
-                <!-- Quick Drinking Rule Prompt -->
-                <div class="bg-gradient-to-r from-amber-500/15 via-pink-500/15 to-purple-500/15 rounded-2xl p-3.5 border border-white/10 text-center">
-                    <p class="text-xs sm:text-sm font-semibold text-purple-100 leading-relaxed">
-                        <span class="text-emerald-300 font-bold">Right Movie:</span> Give 1 Sip &nbsp;|&nbsp;
-                        <span class="text-amber-300 font-bold">+ Character/Actor:</span> Give 2 Sips &nbsp;|&nbsp;
-                        <span class="text-rose-400 font-bold">Wrong:</span> Take 1 Sip
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- End-of-Deck Celebration Screen (Hidden until deck finishes) -->
-        <section id="celebrationScreen" class="hidden w-full bg-[#1a0f2e]/95 backdrop-blur-md rounded-3xl p-8 card-glow border border-amber-400/40 text-center animate-card-pop">
-            <div class="text-6xl mb-4">🥂🎬🎉</div>
-            <h2 class="font-marquee text-3xl sm:text-4xl text-amber-400 neon-text-gold mb-3">
-                PICTURE KHATAM!
-            </h2>
-            <p class="text-purple-100 text-base sm:text-lg mb-6 max-w-md mx-auto">
-                You made it through all <span id="totalPlayedCount" class="font-bold text-amber-300">28</span> iconic Bollywood dialogues! Everyone raise your glasses for a final toast!
-            </p>
-            <button id="playAgainBtn" type="button" class="btn-primary w-full sm:w-auto px-8 py-4 rounded-2xl text-lg font-extrabold text-white tracking-wide">
-                🔀 Play Again (Shuffled)
-            </button>
-        </section>
-
-        <!-- Action Controls (Outside the Card) -->
-        <div id="controlsArea" class="w-full mt-5 flex flex-col gap-3">
-            <!-- Primary Row: Hint + Reveal/Next -->
-            <div class="flex gap-3">
-                <button id="hintBtn" type="button" class="btn-secondary px-4 py-3.5 rounded-2xl font-bold text-cyan-300 text-sm sm:text-base flex items-center justify-center gap-1.5 shrink-0">
-                    <span>💡</span>
-                    <span>Hint</span>
-                </button>
-                <button id="primaryActionBtn" type="button" class="btn-primary flex-1 py-3.5 px-6 rounded-2xl font-extrabold text-white text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
-                    <span id="primaryBtnText">Reveal Answer</span>
-                    <span id="primaryBtnIcon">👀</span>
-                </button>
-            </div>
-
-            <!-- Secondary Row: Prev + Shuffle -->
-            <div class="flex gap-3">
-                <button id="prevBtn" type="button" class="btn-secondary flex-1 py-2.5 px-4 rounded-xl font-semibold text-purple-200 text-sm flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
-                    <span>←</span>
-                    <span>Previous</span>
-                </button>
-                <button id="shuffleBtn" type="button" class="btn-secondary flex-1 py-2.5 px-4 rounded-xl font-semibold text-amber-200 text-sm flex items-center justify-center gap-1.5">
-                    <span>🔀</span>
-                    <span>Shuffle Deck</span>
-                </button>
-            </div>
-        </div>
+    <!-- Main Responsive Tile Grid -->
+    <main class="hub-main">
+        <section id="gamesGrid" class="games-grid" aria-label="Bollywood Party Games"></section>
     </main>
 
-    <!-- Footer Tip -->
-    <footer class="w-full max-w-xl text-center mt-5 text-xs text-purple-300/50">
-        Tap <strong class="text-purple-200/70">Reveal Answer</strong> to check • Press <strong class="text-purple-200/70">Space</strong> on desktop
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+        bollygames.github.io &bull; Play responsibly 🍻
     </footer>
 
-    <!-- Rules Modal -->
-    <div id="rulesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="w-full max-w-md bg-[#1d1135] border border-amber-400/30 rounded-3xl p-6 shadow-2xl animate-card-pop relative">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="font-marquee text-2xl text-amber-400 flex items-center gap-2">
-                    <span>🍻</span> How to Play
-                </h2>
-                <button id="closeRulesBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-lg" aria-label="Close Rules">
-                    ✕
-                </button>
-            </div>
+    <!-- Toast Notification for Coming Soon Tiles -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-            <div class="space-y-3 text-sm sm:text-base text-purple-100">
-                <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
-                    <p class="font-bold text-amber-300 mb-1">1. Read the Dialogue</p>
-                    <p class="text-purple-200/90 text-sm">One player reads the Bollywood dialogue out loud. Everyone else races to buzz in!</p>
-                </div>
-                <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
-                    <p class="font-bold text-pink-300 mb-1">2. Sip or Give Sips</p>
-                    <ul class="text-sm text-purple-200/90 space-y-1 list-disc list-inside">
-                        <li><strong class="text-emerald-300">Right Movie:</strong> Give 1 sip to anyone.</li>
-                        <li><strong class="text-amber-300">Movie + Character or Actor:</strong> Give 2 sips!</li>
-                        <li><strong class="text-rose-400">Wrong Guess:</strong> Take 1 sip yourself.</li>
-                        <li><strong class="text-cyan-300">Nobody Knows:</strong> Everyone takes 1 sip.</li>
-                    </ul>
-                </div>
-                <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
-                    <p class="font-bold text-cyan-300 mb-1">3. Watch for Party Twists ⚡</p>
-                    <p class="text-purple-200/90 text-sm">Random cards have bonus rules like <em>Double Sips</em>, <em>Finish the Line</em>, or <em>Sunny Deol Voice Bonus</em>!</p>
-                </div>
-            </div>
-
-            <button id="gotItBtn" type="button" class="btn-primary w-full mt-5 py-3 rounded-2xl font-extrabold text-white text-base">
-                Let's Play! 🎬
-            </button>
-        </div>
-    </div>
-
-    <!-- Floating Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-amber-400 text-slate-950 font-bold text-sm shadow-xl opacity-0 pointer-events-none translate-y-4">
-        🔀 Deck Shuffled!
-    </div>
-
-    <!-- Game Logic -->
     <script>
         // ==========================================
-        // 1. VERIFIED 28-CARD EASY-MODE BOLLYWOOD DECK
+        // SINGLE SOURCE OF TRUTH: ADD NEW GAMES HERE
         // ==========================================
-        const BASE_DIALOGUES = [
+        const GAMES = [
             {
-                dialogue: "Kitne aadmi the?",
-                movie: "Sholay",
-                character: "Gabbar Singh",
-                actor: "Amjad Khan",
-                year: "1975"
+                title: "Dialogue Party",
+                icon: "🎬",
+                description: "Identify iconic Bollywood lines. Hints, twists & sips.",
+                href: "./dialogue-party.html",
+                live: true,
+                accent: "rgba(251, 191, 36, 0.45)"
             },
             {
-                dialogue: "Mogambo khush hua!",
-                movie: "Mr. India",
-                character: "Mogambo",
-                actor: "Amrish Puri",
-                year: "1987"
+                title: "Dumb Charades",
+                icon: "🎭",
+                description: "Act out classic & chaotic Bollywood movie titles.",
+                href: "./dumb-charades.html",
+                live: false,
+                accent: "rgba(236, 72, 153, 0.35)"
             },
             {
-                dialogue: "Rishte mein toh hum tumhare baap lagte hain, naam hai Shahenshah.",
-                movie: "Shahenshah",
-                character: "Vijay / Shahenshah",
-                actor: "Amitabh Bachchan",
-                year: "1988"
+                title: "Guess the Song",
+                icon: "🎵",
+                description: "One line of lyrics. Name the track or take a sip.",
+                href: "./guess-the-song.html",
+                live: false,
+                accent: "rgba(34, 211, 238, 0.35)"
             },
             {
-                dialogue: "Mere paas maa hai.",
-                movie: "Deewaar",
-                character: "Ravi Verma",
-                actor: "Shashi Kapoor",
-                year: "1975"
+                title: "Bollywood Taboo",
+                icon: "🚫",
+                description: "Describe the film without the forbidden words.",
+                href: "./bollywood-taboo.html",
+                live: false,
+                accent: "rgba(168, 85, 247, 0.35)"
             },
             {
-                dialogue: "Don ko pakadna mushkil hi nahi, namumkin hai.",
-                movie: "Don",
-                character: "Don",
-                actor: "Amitabh Bachchan",
-                year: "1978"
+                title: "Badly Explained Plots",
+                icon: "🤯",
+                description: "Guess the movie from a chaotic 1-sentence summary.",
+                href: "./badly-explained-plots.html",
+                live: false,
+                accent: "rgba(251, 146, 60, 0.35)"
             },
             {
-                dialogue: "Taareekh pe taareekh, taareekh pe taareekh milti rahi hai my lord, lekin insaaf nahi mila!",
-                movie: "Damini",
-                character: "Govind",
-                actor: "Sunny Deol",
-                year: "1993"
+                title: "5-Second Filmy",
+                icon: "⏱️",
+                description: "Name 3 movies before the timer runs out.",
+                href: "./5-second-filmy.html",
+                live: false,
+                accent: "rgba(52, 211, 153, 0.32)"
             },
             {
-                dialogue: "Yeh dhai kilo ka haath jab kisi pe padta hai na, toh aadmi uthta nahi, uth jaata hai.",
-                movie: "Damini",
-                character: "Govind",
-                actor: "Sunny Deol",
-                year: "1993"
+                title: "Who Said It?",
+                icon: "🕶️",
+                description: "Hero, villain, or iconic sidekick?",
+                href: "./who-said-it.html",
+                live: false,
+                accent: "rgba(244, 63, 94, 0.35)"
             },
             {
-                dialogue: "Hindustan zindabad tha, zindabad hai, aur zindabad rahega!",
-                movie: "Gadar: Ek Prem Katha",
-                character: "Tara Singh",
-                actor: "Sunny Deol",
-                year: "2001"
-            },
-            {
-                dialogue: "Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain, Senorita.",
-                movie: "Dilwale Dulhania Le Jayenge",
-                character: "Raj Malhotra",
-                actor: "Shah Rukh Khan",
-                year: "1995"
-            },
-            {
-                dialogue: "Rahul, naam toh suna hoga?",
-                movie: "Dil To Pagal Hai",
-                character: "Rahul",
-                actor: "Shah Rukh Khan",
-                year: "1997"
-            },
-            {
-                dialogue: "Kuch kuch hota hai Anjali, tum nahi samjhogi.",
-                movie: "Kuch Kuch Hota Hai",
-                character: "Rahul Khanna",
-                actor: "Shah Rukh Khan",
-                year: "1998"
-            },
-            {
-                dialogue: "Picture abhi baaki hai mere dost.",
-                movie: "Om Shanti Om",
-                character: "Om Prakash Makhija",
-                actor: "Shah Rukh Khan",
-                year: "2007"
-            },
-            {
-                dialogue: "Itni shiddat se maine tumhe paane ki koshish ki hai, ki har zarre ne mujhe tumse milane ki saazish ki hai.",
-                movie: "Om Shanti Om",
-                character: "Om Kapoor",
-                actor: "Shah Rukh Khan",
-                year: "2007"
-            },
-            {
-                dialogue: "Aal izz well!",
-                movie: "3 Idiots",
-                character: "Rancho",
-                actor: "Aamir Khan",
-                year: "2009"
-            },
-            {
-                dialogue: "Crime Master Gogo naam hai mera, aankhen nikal ke gotiyan khelta hoon!",
-                movie: "Andaz Apna Apna",
-                character: "Crime Master Gogo",
-                actor: "Shakti Kapoor",
-                year: "1994"
-            },
-            {
-                dialogue: "Utha le re baba, utha le... mere ko nahi re, in dono ko utha le!",
-                movie: "Hera Pheri",
-                character: "Baburao Ganpatrao Apte",
-                actor: "Paresh Rawal",
-                year: "2000"
-            },
-            {
-                dialogue: "Yeh Baburao ka style hai!",
-                movie: "Hera Pheri",
-                character: "Baburao Ganpatrao Apte",
-                actor: "Paresh Rawal",
-                year: "2000"
-            },
-            {
-                dialogue: "Paisa hi paisa hoga!",
-                movie: "Phir Hera Pheri",
-                character: "Raju",
-                actor: "Akshay Kumar",
-                year: "2006"
-            },
-            {
-                dialogue: "Ek baar jo maine commitment kar di, uske baad toh main khud ki bhi nahi sunta.",
-                movie: "Wanted",
-                character: "Radhe",
-                actor: "Salman Khan",
-                year: "2009"
-            },
-            {
-                dialogue: "Swagat nahi karoge aap hamara?",
-                movie: "Dabangg",
-                character: "Chulbul Pandey",
-                actor: "Salman Khan",
-                year: "2010"
-            },
-            {
-                dialogue: "Main apni favourite hoon!",
-                movie: "Jab We Met",
-                character: "Geet Dhillon",
-                actor: "Kareena Kapoor",
-                year: "2007"
-            },
-            {
-                dialogue: "How's the josh? High sir!",
-                movie: "Uri: The Surgical Strike",
-                character: "Major Vihaan Singh Shergill",
-                actor: "Vicky Kaushal",
-                year: "2019"
-            },
-            {
-                dialogue: "Pushpa, I hate tears...",
-                movie: "Amar Prem",
-                character: "Anand Babu",
-                actor: "Rajesh Khanna",
-                year: "1972"
-            },
-            {
-                dialogue: "Basanti, in kutton ke saamne mat naachna!",
-                movie: "Sholay",
-                character: "Veeru",
-                actor: "Dharmendra",
-                year: "1975"
-            },
-            {
-                dialogue: "Tera kya hoga, Kaliya?",
-                movie: "Sholay",
-                character: "Gabbar Singh",
-                actor: "Amjad Khan",
-                year: "1975"
-            },
-            {
-                dialogue: "Parampara, Pratishtha, Anushasan. Yeh is gurukul ke teen stambh hain.",
-                movie: "Mohabbatein",
-                character: "Narayan Shankar",
-                actor: "Amitabh Bachchan",
-                year: "2000"
-            },
-            {
-                dialogue: "Thappad se darr nahi lagta sahab, pyaar se lagta hai.",
-                movie: "Dabangg",
-                character: "Rajjo",
-                actor: "Sonakshi Sinha",
-                year: "2010"
-            },
-            {
-                dialogue: "Aata majhi satakli!",
-                movie: "Singham",
-                character: "Inspector Bajirao Singham",
-                actor: "Ajay Devgn",
-                year: "2011"
+                title: "Filmy Never Have I Ever",
+                icon: "🥂",
+                description: "Cried in Kal Ho Naa Ho? Take a sip.",
+                href: "./never-have-i-ever.html",
+                live: false,
+                accent: "rgba(250, 204, 21, 0.32)"
             }
         ];
 
-        // Fun random party twists sprinkled onto ~40% of cards
-        const PARTY_TWISTS = [
-            "Acting Bonus: Say it in Sunny Deol's voice or take 1 sip!",
-            "Double Sips Round! All sips given or taken are 2x!",
-            "Finish the Line: Reader pauses halfway—first to complete gives 2 sips!",
-            "Dramatic Mode: Winner must strike a Bollywood pose or sip 1!",
-            "Reverse Rule: Whoever guesses wrong picks someone to sip WITH them!",
-            "Trifecta Bonus: Name Movie + Character + Actor to hand out 3 sips!"
-        ];
-
-        // ==========================================
-        // 2. GAME STATE
-        // ==========================================
-        let deck = [];
-        let currentIndex = 0;
-        let isRevealed = false;
-        let isHintShown = false;
-
-        // ==========================================
-        // 3. DOM ELEMENTS
-        // ==========================================
-        const progressSection = document.getElementById('progressSection');
-        const cardCounter = document.getElementById('cardCounter');
-        const progressBar = document.getElementById('progressBar');
-        const gameCard = document.getElementById('gameCard');
-        const twistContainer = document.getElementById('twistContainer');
-        const twistText = document.getElementById('twistText');
-        const dialogueText = document.getElementById('dialogueText');
-        const hintBox = document.getElementById('hintBox');
-        const hintText = document.getElementById('hintText');
-        const answerBox = document.getElementById('answerBox');
-        const movieName = document.getElementById('movieName');
-        const characterName = document.getElementById('characterName');
-        const actorName = document.getElementById('actorName');
-        const closeRulesBtn = document.getElementById('closeRulesBtn');
-        const gotItBtn = document.getElementById('gotItBtn');
-        const toast = document.getElementById('toast');
-
-        // ==========================================
-        // 4. CORE FUNCTIONS
-        // ==========================================
+        const gridEl = document.getElementById("gamesGrid");
+        const toastEl = document.getElementById("toast");
+        let toastTimer = null;
 
         /**
-         * Fisher-Yates shuffle + assigns random party twists to ~40% of cards
+         * Displays a sleek bottom toast notification for 2.5 seconds
          */
-        function buildShuffledDeck() {
-            const copy = BASE_DIALOGUES.map(item => ({ ...item, twist: null }));
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            // Assign random twists to roughly 40% of cards
-            copy.forEach((card, idx) => {
-                if (idx > 0 && Math.random() < 0.4) {
-                    card.twist = PARTY_TWISTS[Math.floor(Math.random() * PARTY_TWISTS.length)];
-                }
-            });
-            return copy;
-        }
-
-        /**
-         * Renders the current flashcard and updates UI controls
-         */
-        function renderCard() {
-            // Check if deck is finished
-            if (currentIndex >= deck.length) {
-                showCelebration();
-                return;
-            }
-
-            const card = deck[currentIndex];
-            isRevealed = false;
-            isHintShown = false;
-
-            // Ensure game card & controls are visible
-            gameCard.classList.remove('hidden');
-            controlsArea.classList.remove('hidden');
-            progressSection.classList.remove('hidden');
-            celebrationScreen.classList.add('hidden');
-
-            // Re-trigger subtle pop animation
-            gameCard.classList.remove('animate-card-pop');
-            void gameCard.offsetWidth; // Force reflow
-            gameCard.classList.add('animate-card-pop');
-
-            // Update progress
-            const cardNum = currentIndex + 1;
-            cardCounter.textContent = `Dialogue ${cardNum} / ${deck.length}`;
-            progressBar.style.width = `${(cardNum / deck.length) * 100}%`;
-
-            // Update Party Twist pill
-            if (card.twist) {
-                twistText.textContent = card.twist;
-                twistContainer.classList.remove('hidden');
-            } else {
-                twistContainer.classList.add('hidden');
-            }
-            // Populate dialogue, hint, and separated answer fields
-            dialogueText.textContent = card.dialogue;
-            hintText.textContent = `Released in ${card.year} • Starring ${card.actor}`;
-            movieName.textContent = `${card.movie} (${card.year})`;
-            characterName.textContent = card.character;
-            actorName.textContent = card.actor;
-
-            // Reset hidden states
-            hintBox.classList.add('hidden');
-            answerBox.classList.add('hidden');
-            hintBtn.disabled = false;
-            hintBtn.classList.remove('opacity-40', 'pointer-events-none');
-
-            // Update primary button to "Reveal Answer"
-            primaryBtnText.textContent = "Reveal Answer";
-            primaryBtnIcon.textContent = "👀";
-
-            // Disable Previous on first card
-            prevBtn.disabled = currentIndex === 0;
-        }
-
-        /**
-         * Reveals the hint box
-         */
-        function showHint() {
-            if (isHintShown) return;
-            isHintShown = true;
-            hintBox.classList.remove('hidden');
-            hintBtn.disabled = true;
-            hintBtn.classList.add('opacity-40', 'pointer-events-none');
-        }
-
-        /**
-         * Reveals the answer or advances to the next dialogue
-         */
-        function handlePrimaryAction() {
-            if (!isRevealed) {
-                isRevealed = true;
-                answerBox.classList.remove('hidden');
-                if (currentIndex === deck.length - 1) {
-                    primaryBtnText.textContent = "Finish Game";
-                    primaryBtnIcon.textContent = "🎉";
-                } else {
-                    primaryBtnText.textContent = "Next Dialogue";
-                    primaryBtnIcon.textContent = "→";
-                }
-            } else {
-                currentIndex++;
-                renderCard();
-            }
-        }
-
-        /**
-         * Goes back to the previous card
-         */
-        function goToPrevious() {
-            if (currentIndex > 0) {
-                currentIndex--;
-                renderCard();
-            }
-        }
-
-        /**
-         * Shuffles the deck and restarts from card 1
-         */
-        function shuffleAndRestart(notify = true) {
-            deck = buildShuffledDeck();
-            currentIndex = 0;
-            renderCard();
-            if (notify) {
-                showToast("🔀 Deck Shuffled!");
-            }
-        }
-
-        /**
-         * Displays the End-of-Deck celebration screen
-         */
-        function showCelebration() {
-            gameCard.classList.add('hidden');
-            controlsArea.classList.add('hidden');
-            progressSection.classList.add('hidden');
-            totalPlayedCount.textContent = deck.length;
-            celebrationScreen.classList.remove('hidden');
-        }
-
-        /**
-         * Shows a temporary toast message
-         */
-        let toastTimeout;
         function showToast(message) {
-            toast.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 1800);
+            toastEl.textContent = message;
+            toastEl.classList.add("is-visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("is-visible");
+            }, 2500);
         }
 
         /**
-         * Modal controls
+         * Renders all game tiles dynamically from the GAMES array
          */
-        function openRules() {
-            rulesModal.classList.remove('hidden');
+        function renderTiles() {
+            const fragment = document.createDocumentFragment();
+
+            GAMES.forEach((game) => {
+                // Use <a> for LIVE games and <button> for Coming Soon games
+                const tile = document.createElement(game.live ? "a" : "button");
+                tile.className = `tile ${game.live ? "tile--live" : "tile--soon"}`;
+                tile.style.setProperty("--tile-accent", game.accent);
+
+                if (game.live) {
+                    tile.href = game.href;
+                } else {
+                    tile.type = "button";
+                    tile.addEventListener("click", () => {
+                        showToast(`${game.icon} ${game.title} is cooking — check back soon!`);
+                    });
+                }
+
+                tile.innerHTML = `
+                    <div class="tile-top">
+                        <span class="tile-icon" aria-hidden="true">${game.icon}</span>
+                        <span class="status-pill ${game.live ? "status-pill--live" : "status-pill--soon"}">
+                            ${game.live ? "PLAY NOW" : "SOON"}
+                        </span>
+                    </div>
+                    <div class="tile-body">
+                        <h2 class="tile-title">${game.title}</h2>
+                        <p class="tile-desc">${game.description}</p>
+                    </div>
+                `;
+
+                fragment.appendChild(tile);
+            });
+
+            gridEl.appendChild(fragment);
         }
-        function closeRules() {
-            rulesModal.classList.add('hidden');
-        }
 
-        // ==========================================
-        // 5. EVENT LISTENERS
-        // ==========================================
-        hintBtn.addEventListener('click', showHint);
-        primaryActionBtn.addEventListener('click', handlePrimaryAction);
-        prevBtn.addEventListener('click', goToPrevious);
-        shuffleBtn.addEventListener('click', () => shuffleAndRestart(true));
-        playAgainBtn.addEventListener('click', () => shuffleAndRestart(true));
-
-        rulesBtn.addEventListener('click', openRules);
-        closeRulesBtn.addEventListener('click', closeRules);
-        gotItBtn.addEventListener('click', closeRules);
-        rulesModal.addEventListener('click', (e) => {
-            if (e.target === rulesModal) closeRules();
-        });
-
-        // Keyboard shortcuts for desktop convenience
-        document.addEventListener('keydown', (e) => {
-            if (!rulesModal.classList.contains('hidden')) {
-                if (e.key === 'Escape') closeRules();
-                return;
-            }
-            if (currentIndex >= deck.length) return;
-
-            if (e.code === 'Space' || e.key === 'Enter') {
-                e.preventDefault();
-                handlePrimaryAction();
-            } else if (e.key.toLowerCase() === 'h') {
-                showHint();
-            } else if (e.key === 'ArrowLeft') {
-                goToPrevious();
-            }
-        });
-
-        // ==========================================
-        // 6. INITIALIZE GAME ON LOAD
-        // ==========================================
-        window.onload = function () {
-            shuffleAndRestart(false);
-        };
+        // Initialize tiles on load
+        renderTiles();
     </script>
 </body>
 </html>
